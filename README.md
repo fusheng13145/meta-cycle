@@ -175,7 +175,7 @@ npm install
 npm run dev
 ```
 
-浏览器访问 `http://localhost:5173`。开发服务器已将 `/api` 请求代理到 `http://localhost:8080`。
+浏览器优先访问 `http://localhost:5173`。若该端口被其他程序占用，Vite 会自动顺延（如 `5174`），以后端启动日志/浏览器实际地址为准；默认开发 CORS 规则已允许 `localhost` 与 `127.0.0.1` 的任意端口（生产部署应通过 `CORS_ALLOWED_ORIGINS` 收紧为正式域名）。开发服务器会将 `/api` 请求代理到 `http://localhost:8080`。
 
 ### 6.4 第一阶段可用接口与验证命令
 
