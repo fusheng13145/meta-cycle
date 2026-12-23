@@ -1,0 +1,28 @@
+# Environment
+.env
+.env.*
+!.env.example
+*.local.yml
+application-local.yml
+
+# Java / Maven
+**/target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+
+# Node / Frontend
+**/node_modules/
+**/dist/
+*.tsbuildinfo
+components.d.ts
+.vite/
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+logs/
+metacycle-backend/data/
