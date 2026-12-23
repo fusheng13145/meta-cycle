@@ -1,4 +1,4 @@
-# 数据库设计（V1 基线）
+# 数据库设计（V1–V4）
 
 ## 1. 基本约定
 
@@ -26,6 +26,9 @@
 | `biz_review` | 订单完成后双向评价 | `(order_id, reviewer_id)` 唯一，评分 `CHECK (1..5)` |
 | `biz_report` | 物品、用户、订单举报与处理 | 状态索引与目标索引，记录处理人和处理结论 |
 | `biz_dispute` | 逾期/损坏等订单纠纷裁定 | `order_id` 唯一，记录证据、裁定与押金扣减 |
+| `item_tag` / `biz_item_tag` | 标签字典与物品多标签关系 | 标签名唯一；`biz_item_tag` 以 `(item_id, tag_id)` 为复合主键（V3 新增） |
+
+V3 同时为 `sys_user` 增加 `identity_review_note`、`identity_reviewed_at`、`identity_reviewed_by` 三个审核留痕字段；V4 预置 12 个常用标签。所有增量迁移在 H2 MySQL 兼容模式与 MySQL 8.4 上使用同一 Flyway 脚本。
 
 ## 3. 核心关系
 

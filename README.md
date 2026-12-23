@@ -117,7 +117,7 @@
 
 每个阶段完成并验证后再进入下一阶段；功能开发使用独立 Git 分支，验证通过后合并回主分支。
 
-> 当前进度：第一阶段已实现（分支 `feature/phase-1-foundation`），详见 [架构说明](docs/architecture.md) 与 [数据库设计](docs/database-design.md)。
+> 当前进度：第一阶段（工程底座与登录鉴权）和第二阶段（用户/校园身份管理、物品发布与分类、检索与浏览）均已实现。详见 [架构说明](docs/architecture.md) 与 [数据库设计](docs/database-design.md)。
 
 ## 六、工程结构与本地启动
 
@@ -175,9 +175,9 @@ npm install
 npm run dev
 ```
 
-浏览器优先访问 `http://localhost:5173`。若该端口被其他程序占用，Vite 会自动顺延（如 `5174`），以后端启动日志/浏览器实际地址为准；默认开发 CORS 规则已允许 `localhost` 与 `127.0.0.1` 的任意端口（生产部署应通过 `CORS_ALLOWED_ORIGINS` 收紧为正式域名）。开发服务器会将 `/api` 请求代理到 `http://localhost:8080`。
+浏览器优先访问 `http://localhost:5173`。若该端口被其他程序占用，Vite 会自动顺延（如 `5174`），以后端启动日志/浏览器实际地址为准；默认开发 CORS 规则已允许 `localhost` 与 `127.0.0.1` 的任意端口（生产部署应通过 `CORS_ALLOWED_ORIGINS` 收紧为正式域名）。开发服务器会将 `/api` 与 `/uploads` 代理到 `http://localhost:8080`（可用 `BACKEND_PROXY_TARGET` 覆盖），上传图片默认保存在后端 `./data/uploads`（可用 `UPLOAD_DIR` 覆盖）。
 
-### 6.4 第一阶段可用接口与验证命令
+### 6.4 第一、二阶段可用接口与权限
 
 | 方法 | 路径 | 是否需要 Token | 说明 |
 | --- | --- | --- | --- |
@@ -185,7 +185,25 @@ npm run dev
 | `POST` | `/api/v1/auth/login` | 否 | 学号密码登录，返回 JWT 与用户资料 |
 | `GET` | `/api/v1/auth/me` | 是 | 获取当前登录用户资料（不包含密码哈希） |
 | `GET` | `/api/v1/categories` | 否 | 查询启用的物品分类（已预置 8 个分类） |
+| `GET` | `/api/v1/tags` | 否 | 查询常用物品标签（已预置 12 个标签，发布时可创建新标签） |
+| `PUT` | `/api/v1/users/me` | 是 | 修改昵称、头像、电话、校区与常用交付地点 |
+| `PUT` | `/api/v1/users/me/identity-credential` | 是 | 提交校园凭证并重置为待审核（已认证用户不可重复提交） |
+| `POST` | `/api/v1/uploads/images` | 是 | 上传 PNG/JPG/WebP 图片（单张 ≤5MB，按文件头识别格式），返回 `/uploads/...` |
+| `GET` | `/uploads/**` | 否 | 读取已上传图片（开发环境由 Vite 代理） |
+| `GET` | `/api/v1/items` | 否 | 分页检索公开在架且无有效订单占用的物品，支持 `keyword`、`categoryId`、`minPrice`、`maxPrice`、`condition`、`campus`、`mode`（`ALL/BUY/RENT`）、`sort`（`LATEST/PRICE_ASC/PRICE_DESC`） |
+| `GET` | `/api/v1/items/{id}` | 否 | 查看物品详情、图片、卖家信用摘要与近期评价（不公开学号、电话与凭证） |
+| `POST` | `/api/v1/items` | 是（已认证） | 发布物品并直接上架；买断与租借至少开放一种 |
+| `PUT` | `/api/v1/items/{id}` | 是（本人且已认证） | 编辑物品内容、标签与多图（乐观锁防并发覆盖） |
+| `POST` | `/api/v1/items/{id}/off-shelf` | 是（本人） | 下架物品（已有订单占用时拒绝） |
+| `POST` | `/api/v1/items/{id}/relist` | 是（本人且已认证） | 重新上架 |
+| `PUT` / `DELETE` | `/api/v1/items/{id}/favorite` | 是 | 收藏 / 取消收藏（幂等） |
+| `GET` | `/api/v1/me/items` | 是 | 分页查询自己发布的物品，可按 `status` 过滤 |
+| `GET` | `/api/v1/me/favorites` | 是 | 分页查询我的收藏 |
+| `GET` | `/api/v1/admin/identity-reviews` | 是（ADMIN） | 按 `status`（默认 `PENDING`）查询校园身份审核列表 |
+| `POST` | `/api/v1/admin/identity-reviews/{userId}/approve`、`/reject` | 是（ADMIN） | 通过或驳回待审核身份（须填写审核意见，防并发重复处理） |
 | `GET` | `/api/health` | 否 | 应用健康检查 |
+
+本地演示管理员：先通过正常接口注册学号账号，再在数据库中执行 `UPDATE sys_user SET role = 'ADMIN' WHERE student_no = '<你的演示学号>'`，随后在前端退出并重新登录即可看到“校园身份审核”入口（请勿在代码或文档中写入真实密码）。
 
 完整回归测试（也可直接执行根目录脚本 `pwsh -File scripts/verify.ps1`）：
 

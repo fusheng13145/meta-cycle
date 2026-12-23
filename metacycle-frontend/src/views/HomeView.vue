@@ -41,9 +41,10 @@ onMounted(async () => {
           教材、相机、乐器、正装与运动器材——围绕同一件物品，自由选择买断或按天租借。
         </p>
         <div class="hero-actions">
-          <RouterLink v-if="!authStore.isAuthenticated" to="/register" class="primary-action">立即加入校园圈</RouterLink>
-          <RouterLink v-else to="/profile" class="primary-action">查看我的校园身份</RouterLink>
-          <a href="#categories" class="secondary-action">浏览物品分类</a>
+          <RouterLink to="/items" class="primary-action">进入物品大厅</RouterLink>
+          <RouterLink v-if="authStore.user?.identityStatus === 'VERIFIED'" to="/publish" class="secondary-action">发布我的闲置</RouterLink>
+          <RouterLink v-else-if="authStore.isAuthenticated" to="/profile" class="secondary-action">完成认证后发布</RouterLink>
+          <RouterLink v-else to="/register" class="secondary-action">加入校园圈</RouterLink>
         </div>
         <p class="hero-note">仅限本校学生 · 线下当面交付 · 全流程订单留痕</p>
       </div>
@@ -71,7 +72,7 @@ onMounted(async () => {
           <span class="section-index">01 / 流转方式</span>
           <h2>同一份信任，两种使用方式</h2>
         </div>
-        <p>当前第一阶段已完成账号准入与基础工程，物品发布将在下一阶段开放。</p>
+        <p>第二阶段已开放物品档案发布、分类标签与组合检索；交易闭环将在第三阶段上线。</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
@@ -107,11 +108,11 @@ onMounted(async () => {
         <div v-for="item in 8" :key="item" class="category-card skeleton-card"></div>
       </div>
       <div v-else-if="categories.length" class="category-grid">
-        <div v-for="(category, index) in categories" :key="category.id" class="category-card">
+        <RouterLink v-for="(category, index) in categories" :key="category.id" :to="{ path: '/items', query: { categoryId: category.id } }" class="category-card">
           <span class="category-index">{{ String(index + 1).padStart(2, '0') }}</span>
           <strong>{{ category.name }}</strong>
-          <span class="category-state">即将开放检索</span>
-        </div>
+          <span class="category-state">查看分类物品 →</span>
+        </RouterLink>
       </div>
       <el-alert
         v-else
@@ -128,7 +129,7 @@ onMounted(async () => {
         <h3>{{ authStore.user.nickname }} · 信用分 {{ authStore.user.creditScore }}</h3>
       </div>
       <div class="identity-banner-right">
-        <el-tag type="warning" effect="light">{{ identityLabel[authStore.user.identityStatus] }}</el-tag>
+        <el-tag :type="authStore.user.identityStatus === 'VERIFIED' ? 'success' : 'warning'" effect="light">{{ identityLabel[authStore.user.identityStatus] }}</el-tag>
         <RouterLink to="/profile" class="text-link">进入个人中心 →</RouterLink>
       </div>
     </section>
