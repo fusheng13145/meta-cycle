@@ -10,7 +10,7 @@ describe('validation utilities', () => {
   });
 
   it('masks student number for display', () => {
-    expect(maskStudentNo('242210709228')).toBe('2422****28');
+    expect(maskStudentNo('209901234567')).toBe('2099****67');
     expect(maskStudentNo('12345')).toBe('******');
   });
 });

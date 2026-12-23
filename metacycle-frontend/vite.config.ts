@@ -24,6 +24,10 @@ export default defineConfig({
         target: process.env.BACKEND_PROXY_TARGET || 'http://localhost:8080',
         changeOrigin: true,
       },
+      '/uploads': {
+        target: process.env.BACKEND_PROXY_TARGET || 'http://localhost:8080',
+        changeOrigin: true,
+      },
     },
   },
   build: {

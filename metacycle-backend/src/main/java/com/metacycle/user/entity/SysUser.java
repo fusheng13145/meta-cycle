@@ -23,6 +23,9 @@ public class SysUser {
     private String campus;
     private String commonLocation;
     private String credentialUrl;
+    private String identityReviewNote;
+    private LocalDateTime identityReviewedAt;
+    private Long identityReviewedBy;
     private IdentityStatus identityStatus;
     private UserRole role;
     private AccountStatus accountStatus;

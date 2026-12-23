@@ -1,0 +1,12 @@
+INSERT INTO item_tag (name, created_at) VALUES ('考研', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('四六级', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('教材', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('摄影', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('数码配件', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('吉他', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('健身', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('露营', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('正装', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('宿舍好物', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('毕业季', CURRENT_TIMESTAMP);
+INSERT INTO item_tag (name, created_at) VALUES ('开学季', CURRENT_TIMESTAMP);
