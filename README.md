@@ -95,17 +95,105 @@
 
 | 层次 | 方案 | 说明 |
 | --- | --- | --- |
-| 后端 | Spring Boot，RESTful API | 团队熟悉度较高，生态成熟 |
-| 前端 | Vue 3 + 组件库 | 团队熟悉度较高，生态成熟 |
+| 后端 | Spring Boot，RESTful API | 生态成熟，适合构建事务与状态流转明确的业务系统 |
+| 前端 | Vue 3 + 组件库 | 生态成熟，适合快速开发交互完整的单页应用 |
 | 数据库 | MySQL | 物品、订单等以关系型结构为主，事务需求明确 |
-| 版本控制 | Git + GitHub 小组仓库 | 多人协作，分支开发后合并 |
+| 版本控制 | Git | 个人本地版本管理，按功能分支推进迭代 |
 
 技术栈在需求评审后可能调整，最终以概要设计文档为准。
 
-## 五、团队分工
+## 五、个人开发
 
-| 学号 | 姓名 | 主要职责 |
+本项目由个人独立完成需求分析、架构设计、数据库设计、前后端编码、测试与部署，不再按成员划分模块。
+开发过程中保持统一的分层结构、接口规范与代码风格，按以下阶段逐步推进：
+
+| 阶段 | 开发内容 | 阶段目标 |
 | --- | --- | --- |
-| 242210709229 | 李子鹏 | 用户管理、物品发布与分类管理、后台审核与运营管理 |
-| 242210709228 | 李昂 | 闲置物品交易（买断）、物品租借与归还、评价与信用 |
-| 242210709226 | 纪远 | 物品检索与浏览、消息沟通 |
+| 第一阶段 | 工程初始化、数据库建模、统一响应与异常处理、登录鉴权 | 打通前后端基础工程与开发环境 |
+| 第二阶段 | 用户管理、物品发布与分类、物品检索与浏览 | 完成校园身份准入和物品档案管理 |
+| 第三阶段 | 买断交易、租借与归还、订单状态互斥与操作记录 | 跑通两类核心流转闭环 |
+| 第四阶段 | 消息沟通、评价与信用、后台审核与运营管理 | 补齐平台信任与治理机制 |
+| 第五阶段 | 全流程联调、并发与异常分支测试、部署与文档整理 | 达到课程验收与演示标准 |
+
+每个阶段完成并验证后再进入下一阶段；功能开发使用独立 Git 分支，验证通过后合并回主分支。
+
+> 当前进度：第一阶段已实现（分支 `feature/phase-1-foundation`），详见 [架构说明](docs/architecture.md) 与 [数据库设计](docs/database-design.md)。
+
+## 六、工程结构与本地启动
+
+```text
+Metacycle/
+├── metacycle-backend/    # Spring Boot 3.4 / Java 21 / MyBatis-Plus / JWT / Flyway
+├── metacycle-frontend/   # Vue 3 / TypeScript / Vite / Pinia / Element Plus
+├── docs/                 # 架构、数据库及接口设计文档
+└── scripts/              # 本机初始化脚本
+```
+
+### 6.1 准备环境
+
+- JDK 21、Maven 3.9+、Node.js 20.19+（或 22+）、npm 10+
+- 默认数据库为本机 MySQL 8（`localhost:3306`）；数据库迁移脚本在应用启动时由 Flyway 自动执行。
+
+### 6.2 启动后端
+
+**方式 A：连接本机 MySQL（正式开发推荐）**
+
+1. 建库（输入本机 MySQL root 密码）：
+
+   ```powershell
+   & "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -p -e "CREATE DATABASE IF NOT EXISTS metacycle CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   ```
+
+2. 设置环境变量并启动（不要提交真实密码）：
+
+   ```powershell
+   $env:DB_USERNAME = "root"
+   $env:DB_PASSWORD = "你的MySQL密码"
+   # 本地开发可直接使用默认 JWT 密钥；部署前必须覆盖
+   cd metacycle-backend
+   mvn spring-boot:run
+   ```
+
+**方式 B：H2 零配置本地预览**
+
+首次克隆或暂时没有 MySQL 密码时，使用文件型 H2 预览（数据保存在 `metacycle-backend/data/`，重启不丢失）：
+
+```powershell
+cd metacycle-backend
+mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
+```
+
+后端启动后可通过 `http://localhost:8080/api/health` 检查健康状态，或通过 `http://localhost:8080/actuator/health` 检查 Spring Actuator。
+
+### 6.3 启动前端
+
+另开一个终端：
+
+```powershell
+cd metacycle-frontend
+npm install
+npm run dev
+```
+
+浏览器访问 `http://localhost:5173`。开发服务器已将 `/api` 请求代理到 `http://localhost:8080`。
+
+### 6.4 第一阶段可用接口与验证命令
+
+| 方法 | 路径 | 是否需要 Token | 说明 |
+| --- | --- | --- | --- |
+| `POST` | `/api/v1/auth/register` | 否 | 学号注册（密码需 8-64 位且同时含字母与数字），注册后返回 JWT |
+| `POST` | `/api/v1/auth/login` | 否 | 学号密码登录，返回 JWT 与用户资料 |
+| `GET` | `/api/v1/auth/me` | 是 | 获取当前登录用户资料（不包含密码哈希） |
+| `GET` | `/api/v1/categories` | 否 | 查询启用的物品分类（已预置 8 个分类） |
+| `GET` | `/api/health` | 否 | 应用健康检查 |
+
+完整回归测试（也可直接执行根目录脚本 `pwsh -File scripts/verify.ps1`）：
+
+```powershell
+cd metacycle-backend
+mvn -q test
+
+cd ../metacycle-frontend
+npm test
+npm run build
+```
