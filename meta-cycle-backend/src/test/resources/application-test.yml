@@ -16,3 +16,5 @@ meta-cycle:
 app:
   upload:
     dir: target/test-uploads
+  order-maintenance:
+    scheduling-enabled: false

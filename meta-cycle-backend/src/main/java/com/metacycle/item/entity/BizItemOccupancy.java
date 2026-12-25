@@ -13,4 +13,5 @@ public class BizItemOccupancy {
     @TableId
     private Long itemId;
     private Long orderId;
+    private String orderType;
 }

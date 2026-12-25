@@ -105,7 +105,7 @@ public class ItemService {
     @Transactional
     public ItemDetailResponse update(Long userId, Long itemId, ItemUpsertRequest request) {
         SysUser user = accessService.requireVerifiedActive(userId);
-        BizItem item = requireOwnedItem(userId, itemId);
+        BizItem item = requireOwnedItemForUpdate(userId, itemId);
         if (item.getStatus() == ItemStatus.SOLD || item.getStatus() == ItemStatus.ARCHIVED) {
             throw new BizException(ErrorCode.RESOURCE_CONFLICT, "已售出或已归档的物品不能继续编辑");
         }
@@ -124,7 +124,7 @@ public class ItemService {
     @Transactional
     public ItemDetailResponse offShelf(Long userId, Long itemId) {
         accessService.requireActiveUser(userId);
-        BizItem item = requireOwnedItem(userId, itemId);
+        BizItem item = requireOwnedItemForUpdate(userId, itemId);
         if (item.getStatus() == ItemStatus.OFF_SHELF) {
             return getDetail(userId, itemId);
         }
@@ -141,7 +141,7 @@ public class ItemService {
     @Transactional
     public ItemDetailResponse relist(Long userId, Long itemId) {
         accessService.requireVerifiedActive(userId);
-        BizItem item = requireOwnedItem(userId, itemId);
+        BizItem item = requireOwnedItemForUpdate(userId, itemId);
         if (item.getStatus() == ItemStatus.ON_SHELF) {
             return getDetail(userId, itemId);
         }
@@ -273,8 +273,9 @@ public class ItemService {
         }
         SysUser viewer = viewerId == null ? null : userMapper.selectById(viewerId);
         boolean privileged = viewer != null && (item.getOwnerId().equals(viewerId) || viewer.getRole() == UserRole.ADMIN);
-        if (item.getStatus() != ItemStatus.ON_SHELF && !privileged) {
-            throw new BizException(ErrorCode.RESOURCE_NOT_FOUND, "物品不存在或已下架");
+        boolean publiclyVisible = item.getStatus() == ItemStatus.ON_SHELF || item.getStatus() == ItemStatus.SOLD;
+        if (!publiclyVisible && !privileged) {
+            throw new BizException(ErrorCode.RESOURCE_NOT_FOUND, "物品不存在或暂不可见");
         }
         if (item.getStatus() == ItemStatus.ON_SHELF && !item.getOwnerId().equals(viewerId)) {
             itemMapper.incrementViewCount(itemId);
@@ -490,8 +491,8 @@ public class ItemService {
         return result;
     }
 
-    private BizItem requireOwnedItem(Long userId, Long itemId) {
-        BizItem item = itemMapper.selectById(itemId);
+    private BizItem requireOwnedItemForUpdate(Long userId, Long itemId) {
+        BizItem item = itemMapper.selectByIdForUpdate(itemId);
         if (item == null) {
             throw new BizException(ErrorCode.RESOURCE_NOT_FOUND, "物品不存在");
         }

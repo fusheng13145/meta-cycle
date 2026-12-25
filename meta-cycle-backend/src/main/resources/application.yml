@@ -38,6 +38,9 @@ app:
     dir: ${UPLOAD_DIR:./data/uploads}
   cors:
     allowed-origins: "${CORS_ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*}"
+  order-maintenance:
+    scheduling-enabled: ${ORDER_MAINTENANCE_SCHEDULING_ENABLED:true}
+    interval-ms: ${ORDER_MAINTENANCE_INTERVAL_MS:60000}
 
 management:
   endpoints:
