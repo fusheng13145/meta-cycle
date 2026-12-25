@@ -8,9 +8,9 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @MapperScan("com.metacycle.**.mapper")
-public class MetacycleApplication {
+public class MetaCycleApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(MetacycleApplication.class, args);
+        SpringApplication.run(MetaCycleApplication.class, args);
     }
 }

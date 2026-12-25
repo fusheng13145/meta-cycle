@@ -21,7 +21,7 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-  document.title = `${String(to.meta.title || '首页')} · Metacycle 拾物环生`;
+  document.title = `${String(to.meta.title || '首页')} · meta-cycle 拾物环生`;
   const token = tokenStorage.get();
 
   if (to.meta.requiresAuth && !token) {

@@ -122,9 +122,9 @@
 ## 六、工程结构与本地启动
 
 ```text
-Metacycle/
-├── metacycle-backend/    # Spring Boot 3.4 / Java 21 / MyBatis-Plus / JWT / Flyway
-├── metacycle-frontend/   # Vue 3 / TypeScript / Vite / Pinia / Element Plus
+meta-cycle/
+├── meta-cycle-backend/    # Spring Boot 3.4 / Java 21 / MyBatis-Plus / JWT / Flyway
+├── meta-cycle-frontend/   # Vue 3 / TypeScript / Vite / Pinia / Element Plus
 ├── docs/                 # 架构、数据库及接口设计文档
 └── scripts/              # 本机初始化脚本
 ```
@@ -141,7 +141,7 @@ Metacycle/
 1. 建库（输入本机 MySQL root 密码）：
 
    ```powershell
-   & "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -p -e "CREATE DATABASE IF NOT EXISTS metacycle CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   & "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -p -e "CREATE DATABASE IF NOT EXISTS `meta-cycle` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
    ```
 
 2. 设置环境变量并启动（不要提交真实密码）：
@@ -150,16 +150,16 @@ Metacycle/
    $env:DB_USERNAME = "root"
    $env:DB_PASSWORD = "你的MySQL密码"
    # 本地开发可直接使用默认 JWT 密钥；部署前必须覆盖
-   cd metacycle-backend
+   cd meta-cycle-backend
    mvn spring-boot:run
    ```
 
 **方式 B：H2 零配置本地预览**
 
-首次克隆或暂时没有 MySQL 密码时，使用文件型 H2 预览（数据保存在 `metacycle-backend/data/`，重启不丢失）：
+首次克隆或暂时没有 MySQL 密码时，使用文件型 H2 预览（数据保存在 `meta-cycle-backend/data/`，重启不丢失）：
 
 ```powershell
-cd metacycle-backend
+cd meta-cycle-backend
 mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
 ```
 
@@ -170,7 +170,7 @@ mvn spring-boot:run "-Dspring-boot.run.profiles=h2"
 另开一个终端：
 
 ```powershell
-cd metacycle-frontend
+cd meta-cycle-frontend
 npm install
 npm run dev
 ```
@@ -208,10 +208,10 @@ npm run dev
 完整回归测试（也可直接执行根目录脚本 `pwsh -File scripts/verify.ps1`）：
 
 ```powershell
-cd metacycle-backend
+cd meta-cycle-backend
 mvn -q test
 
-cd ../metacycle-frontend
+cd ../meta-cycle-frontend
 npm test
 npm run build
 ```

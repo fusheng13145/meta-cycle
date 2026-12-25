@@ -6,7 +6,7 @@ if (Test-Path -LiteralPath $jdk21) {
     $env:JAVA_HOME = $jdk21
 }
 
-Push-Location -LiteralPath (Join-Path $projectRoot 'metacycle-backend')
+Push-Location -LiteralPath (Join-Path $projectRoot 'meta-cycle-backend')
 try {
     & mvn -q test
     if ($LASTEXITCODE -ne 0) {
@@ -16,7 +16,7 @@ try {
     Pop-Location
 }
 
-Push-Location -LiteralPath (Join-Path $projectRoot 'metacycle-frontend')
+Push-Location -LiteralPath (Join-Path $projectRoot 'meta-cycle-frontend')
 try {
     & npm test
     if ($LASTEXITCODE -ne 0) {
@@ -30,4 +30,4 @@ try {
     Pop-Location
 }
 
-Write-Host 'All Metacycle checks passed.'
+Write-Host 'All meta-cycle checks passed.'

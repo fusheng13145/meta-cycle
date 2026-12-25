@@ -1,13 +1,13 @@
-# Metacycle 架构说明
+# meta-cycle 架构说明
 
 ## 1. 工程结构
 
 项目采用单体模块化后端 + 独立前端的双工程结构，个人开发阶段优先降低部署与事务复杂度。
 
 ```text
-Metacycle/
-├── metacycle-backend/       Spring Boot 3.4 + Java 21 + MyBatis-Plus
-├── metacycle-frontend/      Vue 3 + TypeScript + Vite + Pinia + Element Plus
+meta-cycle/
+├── meta-cycle-backend/       Spring Boot 3.4 + Java 21 + MyBatis-Plus
+├── meta-cycle-frontend/      Vue 3 + TypeScript + Vite + Pinia + Element Plus
 ├── docs/                    架构与数据库设计文档
 ├── scripts/                 本地数据库初始化脚本
 └── README.md                项目目标、阶段计划与启动说明

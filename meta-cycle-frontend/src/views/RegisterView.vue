@@ -73,7 +73,7 @@ async function handleSubmit() {
 <template>
   <div class="auth-page register-layout">
     <section class="auth-intro">
-      <span class="section-index">JOIN METACYCLE</span>
+      <span class="section-index">JOIN META-CYCLE</span>
       <h1>先确认身份，<br />再安心流转</h1>
       <p>注册后账号立即生效，可登录浏览；校园身份凭证审核通过后，才能发布物品和下单。</p>
       <div class="step-list">

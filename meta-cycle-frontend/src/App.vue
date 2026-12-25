@@ -33,7 +33,7 @@ async function handleCommand(command: string | number | object) {
           <RouterLink to="/" class="brand">
             <span class="brand-mark">M</span>
             <span class="brand-copy">
-              <strong>Metacycle</strong>
+              <strong>meta-cycle</strong>
               <small>拾物环生 · 校园流转</small>
             </span>
           </RouterLink>
@@ -79,7 +79,7 @@ async function handleCommand(command: string | number | object) {
       </main>
 
       <footer class="site-footer">
-        <span>Metacycle 拾物环生</span>
+        <span>meta-cycle 拾物环生</span>
         <span>校园认证准入 · 线下当面交付 · 个人独立开发</span>
       </footer>
     </div>

@@ -3,9 +3,9 @@ server:
 
 spring:
   application:
-    name: metacycle-backend
+    name: meta-cycle-backend
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/metacycle?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/meta-cycle?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -28,9 +28,9 @@ mybatis-plus:
     db-config:
       id-type: auto
 
-metacycle:
+meta-cycle:
   jwt:
-    secret: ${JWT_SECRET:MetacycleLocalDevSecretKeyChangeBeforeProduction2026}
+    secret: ${JWT_SECRET:MetaCycleLocalDevSecretKeyChangeBeforeProduction2026}
     token-validity-minutes: ${JWT_EXPIRATION_MINUTES:120}
 
 app:

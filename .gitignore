@@ -25,4 +25,4 @@ components.d.ts
 .DS_Store
 Thumbs.db
 logs/
-metacycle-backend/data/
+meta-cycle-backend/data/

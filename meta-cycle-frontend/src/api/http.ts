@@ -1,7 +1,7 @@
 import axios, { type AxiosRequestConfig } from 'axios';
 import { ApiError, type ApiResponse } from './types';
 
-const TOKEN_KEY = 'metacycle_token';
+const TOKEN_KEY = 'meta-cycle_token';
 
 export const tokenStorage = {
   get: () => window.localStorage.getItem(TOKEN_KEY),

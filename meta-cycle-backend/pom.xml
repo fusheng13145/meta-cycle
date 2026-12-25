@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>com.metacycle</groupId>
-    <artifactId>metacycle-backend</artifactId>
+    <artifactId>meta-cycle-backend</artifactId>
     <version>0.1.0-SNAPSHOT</version>
-    <name>metacycle-backend</name>
+    <name>meta-cycle-backend</name>
     <description>校园闲置物品流转与租借平台后端</description>
 
     <properties>

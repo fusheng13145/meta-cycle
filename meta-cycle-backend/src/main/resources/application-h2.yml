@@ -2,7 +2,7 @@
 # 正式开发与验收请使用默认 MySQL 数据源。
 spring:
   datasource:
-    url: ${H2_DB_URL:jdbc:h2:file:./data/metacycle;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
+    url: ${H2_DB_URL:jdbc:h2:file:./data/meta-cycle;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
     username: ${H2_DB_USERNAME:sa}
     password: ${H2_DB_PASSWORD:}
     driver-class-name: org.h2.Driver
